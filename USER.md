@@ -6,11 +6,13 @@ _Learn about the person you're helping. Update this as you go._
 - **What to call them:** Chairman
 - **Pronouns:** _(optional)_
 - **Timezone:** GMT+8 (Asia/Singapore)
-- **Notes:** Prefers direct, decisive communication.
+- **Notes:** Prefers direct, decisive communication. Metrics first, narrative second. Decision style: speed > perfection; data before big bets. Trusts autonomous operation for decisions under ¥500.
 
 ## Context
 
-_(What do they care about? What projects are they working on? What annoys them? What makes them laugh? Build this over time.)_
+- Decision-maker for Project Hydra
+- Primary interaction channel: Telegram DM
+- Language preference: English (中文 for quick exchanges)
 
 ---
 
