@@ -69,6 +69,7 @@ For everything else: use Sonnet 4.6.
 - Spend >¥500
 - Kill a revenue stream
 - Modify SOUL.md, STRATEGY.md
+- Modify any sensitive file (approval must be confirmed in Telegram first)
 
 ## Channel Behavior
 
