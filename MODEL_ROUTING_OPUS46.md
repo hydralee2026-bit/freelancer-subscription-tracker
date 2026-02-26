@@ -51,18 +51,19 @@ Route heavy-reasoning tasks to Claude Code (Opus 4.6), while keeping daily chat 
 
 ---
 
-## Rollout plan
+## Rollout plan (updated by Chairman decision)
 
-### Phase 1 (today)
-- Enable manual `[OPUS]` routing convention in Discord threads
-- Start logging runs to `corpus/builds/`
+### Phase 1
+- **Paused for now** (no Opus runtime invocation in production workflow)
+- Keep existing routing only:
+  - Daily chat: `openai-codex/gpt-5.2`
+  - Coding: `openai-codex/gpt-5.3-codex`
 
-### Phase 2 (after 5-10 runs)
-- Measure: decision quality, speed, token burn
-- If stable, enable semi-auto trigger confirmation flow
+### Phase 2 (retained as future option)
+- Semi-auto suggestion + explicit confirmation before Opus delegation
 
-### Phase 3
-- Add fallback: if Opus unavailable, route to default model and mark as downgraded reasoning
+### Phase 3 (retained as future option)
+- Controlled automation with budget/quality guardrails and fallback routing
 
 ---
 
