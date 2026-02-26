@@ -78,6 +78,40 @@ Subagents cannot directly:
 - modify `SOUL.md` or `STRATEGY.md`
 - broadcast external launch messages
 
+## OpenClaw Official Best-Practice Alignment (v2 update)
+
+### A) Isolation model (official)
+- One agent = isolated workspace + isolated `agentDir` + isolated sessions.
+- Do **not** reuse `agentDir` across agents (avoid auth/session collision).
+- Auth is per-agent at `~/.openclaw/agents/<agentId>/agent/auth-profiles.json`.
+
+### B) Routing model
+- Use deterministic `bindings` with “most-specific wins”.
+- Keep a single default agent fallback (`main`/`ceo`) for unmatched traffic.
+
+### C) Subagent operating mode
+- Default to one-shot subagent runs (`sessions_spawn` + `mode:"run"`) for bounded tasks.
+- Enable persistent thread-bound sessions only when needed (Discord):
+  - `channels.discord.threadBindings.enabled=true`
+  - `channels.discord.threadBindings.spawnSubagentSessions=true`
+  - set reasonable `ttlHours`
+
+### D) Fan-out safety controls
+- Keep `maxSpawnDepth=1` by default (no nested fan-out).
+- If orchestration is required, raise to `maxSpawnDepth=2` and keep:
+  - `maxChildrenPerAgent<=5`
+  - `maxConcurrent<=8`
+  - explicit `runTimeoutSeconds` (no infinite runs)
+
+### E) Tool/sandbox least privilege
+- Apply tool restrictions in official precedence order:
+  profile -> global allow/deny -> provider -> agent -> sandbox -> subagent policy.
+- High-risk/public agents run sandboxed with restricted tools.
+
+### F) Session visibility and privacy
+- Use conservative session visibility in shared environments to prevent cross-session browsing.
+- Keep subagent completion push-based; avoid status polling loops unless intervention is needed.
+
 ## Weekly Review Loop
 Weekly board review must include:
 - spend by role/model
