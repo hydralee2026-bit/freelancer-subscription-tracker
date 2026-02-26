@@ -18,13 +18,13 @@
 
 | What | Where | How |
 |------|-------|-----|
-| Pipeline stage/score | workspace/PIPELINE.md + corpus/opportunities/ | Workspace file at session start, qmd_get for detail |
-| Full opportunity detail | corpus/opportunities/<opp-id>.md | qmd_get on demand |
+| Pipeline stage/score | workspace/PIPELINE.md + corpus/opportunities/ | Read PIPELINE.md at session start; use `qmd search` / `qmd get` for detail |
+| Full opportunity detail | corpus/opportunities/<opp-id>.md | `qmd get qmd://opportunities/<file>` |
 | Active products | workspace/MEMORY.md (dashboard) | Loaded every session |
-| Revenue history | corpus/revenue/ | qmd_search by date |
-| Competitor intel | corpus/competitors/ | qmd_search by market |
-| Build logs | corpus/builds/<slug>/ | qmd_get on demand |
-| Weekly reports | corpus/revenue/<YYYY-WW>-weekly.md | qmd_get on demand |
+| Revenue history | corpus/revenue/ | `qmd search "YYYY-MM" -c revenue` |
+| Competitor intel | corpus/competitors/ | `qmd search "<market>" -c competitors` |
+| Build logs | corpus/builds/ | `qmd search "<slug>" -c builds` then `qmd get ...` |
+| Weekly reports | corpus/revenue/<YYYY-WW>-weekly.md | `qmd get ...` |
 | Strategy/budget | workspace/STRATEGY.md | Loaded every session |
 
 ## Subagent Management
@@ -47,7 +47,7 @@ Opus 4.6 is NOT the default. Invoke ONLY for:
 - Kill/pivot decisions requiring deep reasoning
 - Portfolio-level strategy reviews
 
-For everything else: use Sonnet 4.6.
+For everything else: use the default daily model (see **AGENT_TEAM_POLICY.md**).
 
 ## Action Authority
 
@@ -83,7 +83,7 @@ For everything else: use Sonnet 4.6.
 | Stripe API error | Check credentials. If valid, retry. If not, alert Chairman. |
 | Reddit post removed | Do NOT repost. Check community rules. Log lesson. |
 | Build produces bugs | Run in sandbox first. Never deploy untested code. |
-| Subagent hangs | Kill after 10 min timeout. Log. Try with simpler prompt. |
+| Subagent hangs | Stop after its configured timeout. Log. Try with simpler prompt. |
 | QMD down | Skip corpus search this cycle. Alert Chairman. Restart: ./scripts/start-qmd.sh |
 
 ## Model Routing Policy (Default)

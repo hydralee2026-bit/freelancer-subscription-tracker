@@ -45,6 +45,7 @@ Operational policy for the minimal Hydra agent team.
 
 ## Token Budget Policy (Monthly)
 - Hard cap: **¥3,000 / month**
+- Note: technical budget enforcement is **not enabled yet** (policy-only for now).
 
 ### Allocation
 - Discovery (Scout): ¥900 (30%)

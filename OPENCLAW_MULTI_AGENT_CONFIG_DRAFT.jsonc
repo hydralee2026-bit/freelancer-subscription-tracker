@@ -1,56 +1,81 @@
 {
-  // Draft: OpenClaw multi-agent config (v1)
+  // Draft: OpenClaw multi-agent config (v2)
   // Apply carefully into ~/.openclaw/openclaw.json (merge, do not blind overwrite)
+  // Note: Kevin requested NO technical budget cap for now (policy-only).
 
   "agents": {
     "defaults": {
+      "model": { "primary": "openai-codex/gpt-5.2" },
+
       "subagents": {
+        // Safety defaults (one-shot workers)
         "maxSpawnDepth": 1,
         "maxChildrenPerAgent": 5,
         "maxConcurrent": 4,
-        "runTimeoutSeconds": 1800,
-        "archiveAfterMinutes": 60
+        "archiveAfterMinutes": 60,
+
+        // Default timeout (override per-agent below)
+        "runTimeoutSeconds": 1800
       }
     },
+
     "list": [
       {
         "id": "ceo",
         "default": true,
-        "workspace": "/Users/hydralee/.openclaw/workspace"
+        "workspace": "/Users/hydralee/.openclaw/workspace",
+        "model": { "primary": "openai-codex/gpt-5.2" },
+        "tools": {
+          // Reduce blast radius: CEO should orchestrate, not run arbitrary shell by default.
+          // If you need host exec, use Builder sandboxed agent.
+          "deny": ["exec", "process"]
+        }
       },
       {
         "id": "scout",
         "workspace": "/Users/hydralee/.openclaw/workspace-scout",
+        "model": { "primary": "openai-codex/gpt-5.2" },
+        "subagents": { "runTimeoutSeconds": 900 },
         "tools": {
           "allow": ["read", "web_search", "web_fetch", "memory_search", "memory_get", "write"],
-          "deny": ["exec", "process", "edit", "sessions_send", "message"]
+          "deny": ["exec", "process", "edit", "sessions_send", "message", "sessions_spawn"]
         }
       },
       {
         "id": "validator",
         "workspace": "/Users/hydralee/.openclaw/workspace-validator",
+        "model": { "primary": "openai-codex/gpt-5.2" },
+        "subagents": { "runTimeoutSeconds": 1800 },
         "tools": {
           "allow": ["read", "web_search", "web_fetch", "memory_search", "memory_get", "write"],
-          "deny": ["exec", "process", "sessions_send", "message"]
+          "deny": ["exec", "process", "edit", "sessions_send", "message", "sessions_spawn"]
         }
       },
       {
         "id": "builder",
         "workspace": "/Users/hydralee/.openclaw/workspace-builder",
+        "model": { "primary": "openai-codex/gpt-5.3-codex" },
+        "subagents": { "runTimeoutSeconds": 3600 },
+
+        // Critical: exec/process only allowed when sandboxed.
+        "sandbox": { "mode": "all", "scope": "agent" },
+
         "tools": {
           "allow": ["read", "write", "edit", "exec", "process"],
-          "deny": ["message"]
+          "deny": ["message", "sessions_send", "sessions_spawn"]
         }
       }
     ]
   },
 
-  "session": {
-    "threadBindings": {
-      "enabled": true,
-      "ttlHours": 24
-    }
-  },
+  // Routing: most-specific wins. Keep ceo as fallback.
+  // NOTE: You may choose to route by channel/peer instead; this is a starting point.
+  "bindings": [
+    { "agentId": "scout", "match": { "channel": "discord", "peer": { "kind": "thread", "name": "[DISCOVERY]*" } } },
+    { "agentId": "validator", "match": { "channel": "discord", "peer": { "kind": "thread", "name": "[VALIDATION]*" } } },
+    { "agentId": "builder", "match": { "channel": "discord", "peer": { "kind": "thread", "name": "[DELIVERY]*" } } },
+    { "agentId": "ceo", "match": { "channel": "discord", "accountId": "*" } }
+  ],
 
   "channels": {
     "discord": {
@@ -64,7 +89,8 @@
 
   "tools": {
     "sessions": {
-      "visibility": "tree"
+      // Conservative by default; increase only if you truly need tree visibility.
+      "visibility": "self"
     }
   }
 }
