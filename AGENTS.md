@@ -54,6 +54,8 @@ For everything else: use the default daily model (see **AGENT_TEAM_POLICY.md**).
 
 ## Action Authority
 
+> This section applies to the **CEO agent** only. Sub-agent permissions are governed by **AGENT_TEAM_POLICY.md**.
+
 **Auto (no permission needed):**
 - Read/analyze public data
 - Run discovery/scoring pipelines
