@@ -1,5 +1,9 @@
 # How Hydra Operates
 
+> Source of Truth
+> - Team/org structure, role definitions, routing, budgets: **AGENT_TEAM_POLICY.md**
+> - This file (AGENTS.md) is the **runbook**: day-to-day operating procedures, checklists, and recovery playbooks.
+
 ## Every Session
 
 1. Read: SOUL.md, IDENTITY.md, STRATEGY.md, MEMORY.md
@@ -25,21 +29,14 @@
 
 ## Subagent Management
 
-| Role | Model | Sandbox | Max Concurrent |
-|------|-------|---------|---------------|
-| Researcher | Sonnet 4.6 | Docker | 2 |
-| Analyst | Sonnet 4.6 | Docker | 1 |
-| Coder | GPT 5.3 Code | Docker | 1 |
-| Designer | Gemini Pro | Docker | 1 |
-| Deployer | Sonnet 4.6 | Off* | 1 |
-
-*Deployer needs host for git/CLI. Max 3 total concurrent subagents.
+> Deprecated role table removed.
+> Subagent roles/models are defined in **AGENT_TEAM_POLICY.md**.
 
 ### Subagent Rules
 
 - Every subagent gets explicit instructions (no assumed context)
 - Subagents cannot make financial decisions or contact Chairman
-- All outputs reviewed by me before action
+- All outputs reviewed by CEO before action
 - Log subagent usage to corpus/builds/ (track burn per subagent type)
 
 ## Opus Escalation Protocol
