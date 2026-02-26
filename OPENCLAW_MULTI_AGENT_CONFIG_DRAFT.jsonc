@@ -73,7 +73,10 @@
   "bindings": [
     { "agentId": "scout", "match": { "channel": "discord", "peer": { "kind": "thread", "name": "[DISCOVERY]*" } } },
     { "agentId": "validator", "match": { "channel": "discord", "peer": { "kind": "thread", "name": "[VALIDATION]*" } } },
-    { "agentId": "builder", "match": { "channel": "discord", "peer": { "kind": "thread", "name": "[DELIVERY]*" } } },
+
+    // Safety gate: do NOT auto-route high-risk Builder by thread name alone.
+    // Builder should be spawned explicitly by CEO when needed.
+
     { "agentId": "ceo", "match": { "channel": "discord", "accountId": "*" } }
   ],
 

@@ -10,12 +10,20 @@ Operational policy for the minimal Hydra agent team.
 - Builder: implementation and delivery execution
 
 ## Workspace Strategy
-- Shared read-only baseline: `SOUL.md`, `STRATEGY.md`, `PIPELINE.md`, `corpus/*`
-- Role write zones:
-  - `work/agents/scout/`
-  - `work/agents/validator/`
-  - `work/agents/builder/`
-- Promotion rights to canonical files (`PIPELINE.md`, `MEMORY.md`, `corpus/opportunities/*`) are CEO-gated.
+- **Isolated workspaces per agent** (recommended OpenClaw best practice):
+  - CEO: `~/.openclaw/workspace`
+  - Scout: `~/.openclaw/workspace-scout`
+  - Validator: `~/.openclaw/workspace-validator`
+  - Builder: `~/.openclaw/workspace-builder`
+
+- **Shared read-only baseline (canonical)** lives in CEO workspace:
+  - `SOUL.md`, `STRATEGY.md`, `PIPELINE.md`, `corpus/*`
+
+- **Write policy**:
+  - Scout/Validator/Builder may write **only inside their own workspace**.
+  - Canonical promotions to `PIPELINE.md`, `MEMORY.md`, `corpus/opportunities/*` are **CEO-gated**.
+
+Note: Path-level enforcement is not enabled yet; we rely on workspace isolation + CEO promotion gate.
 
 ## Communication Strategy
 - Hub-and-spoke only (no direct subagent-to-subagent chat by default)

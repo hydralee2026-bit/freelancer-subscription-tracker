@@ -16,6 +16,9 @@
 
 ## Memory Access Patterns
 
+> Canonical corpus lives in CEO workspace (`~/.openclaw/workspace/corpus`).
+> Other agents should treat corpus as **read-only** and write only inside their own workspace.
+
 | What | Where | How |
 |------|-------|-----|
 | Pipeline stage/score | workspace/PIPELINE.md + corpus/opportunities/ | Read PIPELINE.md at session start; use `qmd search` / `qmd get` for detail |
