@@ -1,0 +1,70 @@
+{
+  // Draft: OpenClaw multi-agent config (v1)
+  // Apply carefully into ~/.openclaw/openclaw.json (merge, do not blind overwrite)
+
+  "agents": {
+    "defaults": {
+      "subagents": {
+        "maxSpawnDepth": 1,
+        "maxChildrenPerAgent": 5,
+        "maxConcurrent": 4,
+        "runTimeoutSeconds": 1800,
+        "archiveAfterMinutes": 60
+      }
+    },
+    "list": [
+      {
+        "id": "ceo",
+        "default": true,
+        "workspace": "/Users/hydralee/.openclaw/workspace"
+      },
+      {
+        "id": "scout",
+        "workspace": "/Users/hydralee/.openclaw/workspace-scout",
+        "tools": {
+          "allow": ["read", "web_search", "web_fetch", "memory_search", "memory_get", "write"],
+          "deny": ["exec", "process", "edit", "sessions_send", "message"]
+        }
+      },
+      {
+        "id": "validator",
+        "workspace": "/Users/hydralee/.openclaw/workspace-validator",
+        "tools": {
+          "allow": ["read", "web_search", "web_fetch", "memory_search", "memory_get", "write"],
+          "deny": ["exec", "process", "sessions_send", "message"]
+        }
+      },
+      {
+        "id": "builder",
+        "workspace": "/Users/hydralee/.openclaw/workspace-builder",
+        "tools": {
+          "allow": ["read", "write", "edit", "exec", "process"],
+          "deny": ["message"]
+        }
+      }
+    ]
+  },
+
+  "session": {
+    "threadBindings": {
+      "enabled": true,
+      "ttlHours": 24
+    }
+  },
+
+  "channels": {
+    "discord": {
+      "threadBindings": {
+        "enabled": true,
+        "ttlHours": 24,
+        "spawnSubagentSessions": true
+      }
+    }
+  },
+
+  "tools": {
+    "sessions": {
+      "visibility": "tree"
+    }
+  }
+}
