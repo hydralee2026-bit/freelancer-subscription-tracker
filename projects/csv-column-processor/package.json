@@ -1,0 +1,15 @@
+{
+  "name": "csv-column-processor",
+  "version": "0.1.0",
+  "description": "MVP rebuild for CSV Column Processor",
+  "type": "module",
+  "bin": {
+    "csv-column-processor": "./src/cli.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
