@@ -40,6 +40,31 @@ const out = processCsv(csvText, {
 });
 ```
 
+## Minimal HTTP API
+
+Start API server:
+
+```bash
+npm run start:api
+```
+
+Request example:
+
+```bash
+curl -X POST http://localhost:3000/process \
+  -H 'content-type: application/json' \
+  -d '{
+    "csv": "first,last,email,temp\\nAda,Lovelace,ada@example.com,1",
+    "ops": {
+      "rename": { "email": "contact" },
+      "drop": ["temp"],
+      "add": [{ "name": "full_name", "op": "concat", "args": ["first", " ", "last"] }]
+    }
+  }'
+```
+
+Response body is processed CSV (`text/csv`).
+
 ## Status
 
-This is a rebuild scaffold + core engine. API/UI layer still pending.
+This MVP now includes core engine + minimal HTTP API. UI layer still pending.
