@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freelancer Subscription Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔧 工具订阅追踪</h1>
+            <p class="subtitle">管理你的 SaaS 工具开支</p>
+        </header>
+
+        <div class="dashboard">
+            <div class="stat-card">
+                <div class="stat-label">每月支出</div>
+                <div class="stat-value" id="monthlyTotal">$0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">年度支出</div>
+                <div class="stat-value" id="yearlyTotal">$0</div>
+            </div>
+            <div class="stat-card highlight">
+                <div class="stat-label">年度节省潜力</div>
+                <div class="stat-value" id="savingsPotential">$0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">续费提醒</div>
+                <div class="stat-value" id="upcomingRenewals">0</div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" data-tab="tools">工具列表</button>
+            <button class="tab" data-tab="templates">预设模板</button>
+            <button class="tab" data-tab="settings">设置</button>
+        </div>
+
+        <div class="tab-content" id="tools-tab">
+            <div class="tool-bar">
+                <button class="btn btn-primary" onclick="openModal()">+ 添加工具</button>
+                <input type="text" id="searchTools" placeholder="搜索工具..." class="search-input">
+            </div>
+            <div class="tools-list" id="toolsList">
+                <!-- Tools will be rendered here -->
+            </div>
+        </div>
+
+        <div class="tab-content hidden" id="templates-tab">
+            <div class="templates-grid" id="templatesGrid">
+                <!-- Templates will be rendered here -->
+            </div>
+        </div>
+
+        <div class="tab-content hidden" id="settings-tab">
+            <div class="settings-section">
+                <h3>提醒设置</h3>
+                <div class="setting-item">
+                    <label>提前提醒天数</label>
+                    <select id="reminderDays">
+                        <option value="3">3 天</option>
+                        <option value="7" selected>7 天</option>
+                        <option value="14">14 天</option>
+                        <option value="30">30 天</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label>启用浏览器通知</label>
+                    <input type="checkbox" id="browserNotifications">
+                </div>
+                <div class="setting-item">
+                    <label>邮箱通知</label>
+                    <input type="email" id="emailNotification" placeholder="your@email.com">
+                </div>
+            </div>
+            <div class="settings-section">
+                <h3>数据管理</h3>
+                <button class="btn btn-secondary" onclick="exportData()">导出数据</button>
+                <button class="btn btn-secondary" onclick="importData()">导入数据</button>
+                <button class="btn btn-danger" onclick="clearAllData()">清除所有数据</button>
+                <input type="file" id="importFile" accept=".json" style="display:none" onchange="handleImport(event)">
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Tool Modal -->
+    <div class="modal hidden" id="toolModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">添加工具</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="toolForm" onsubmit="saveTool(event)">
+                <div class="form-group">
+                    <label>工具名称</label>
+                    <input type="text" id="toolName" required placeholder="例如：Figma">
+                </div>
+                <div class="form-group">
+                    <label>价格 ($)</label>
+                    <input type="number" id="toolPrice" step="0.01" min="0" required placeholder="例如：12.99">
+                </div>
+                <div class="form-group">
+                    <label>计费周期</label>
+                    <select id="toolBillingCycle">
+                        <option value="monthly">月付</option>
+                        <option value="yearly">年付</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>续费日期</label>
+                    <input type="date" id="toolRenewalDate" required>
+                </div>
+                <div class="form-group">
+                    <label>类别</label>
+                    <select id="toolCategory">
+                        <option value="design">设计</option>
+                        <option value="productivity">效率</option>
+                        <option value="communication">沟通</option>
+                        <option value="development">开发</option>
+                        <option value="marketing">营销</option>
+                        <option value="other">其他</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>网站/链接</label>
+                    <input type="url" id="toolUrl" placeholder="https://...">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">取消</button>
+                    <button type="submit" class="btn btn-primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
